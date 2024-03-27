@@ -47,6 +47,17 @@ TaskBase();
 ## `ThreadPool::Task`
 任务类，继承自 `ThreadPool::TaskBase`。
 
+### `GetTaskStatus`
+获取任务状态。
+```C++
+TaskStatus GetTaskStatus() const override;
+```
+#### 返回值
+当前任务的状态
+#### 备注
+返回值参考返回值参考 [`ThreadPool::TaskStatus`](#threadpooltaskstatus)。\
+可能由 `std::future<T>::valid` 抛出异常。
+
 ### `GetResult'
 获取任务执行结果。
 ```C++
@@ -63,3 +74,12 @@ void GetResult();
 #### 备注
 `void GetResult();` 为 `RetType GetResult();` 的特化版本，用于无返回值的任务。\
 在任务执行完毕之前调用此函数会抛出异常，推荐先调用 `ThreadPool::TaskBase::GetTaskStatus` 函数检查任务状态，当任务状态为 `ThreadPool::TaskStatus::FINISHED` 时再调用此函数。
+
+### `ThreadPool::Task` 构造函数
+`ThreadPool::Task` 的构造函数。
+```C++
+template<class RetType>
+Task(std::future<RetType> res);
+```
+#### 备注
+请勿直接调用此构造函数，任务由线程池创建。
