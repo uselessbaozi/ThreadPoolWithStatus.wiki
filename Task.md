@@ -1,5 +1,5 @@
 ## `ThreadPool::TaskStatus`
-ÈÎÎñ×´Ì¬Ã¶¾Ù¡£
+ä»»åŠ¡çŠ¶æ€æšä¸¾ã€‚
 ```C++
 enum TaskStatus
 {
@@ -8,49 +8,49 @@ enum TaskStatus
 	FINISHED
 };
 ```
-#### Öµ
-`READY` ÈÎÎñÒÑ¾­×¼±¸ºÃ£¬µÈ´ıÏß³Ì³Øµ÷¶ÈÖ´ĞĞ
-`RUNNING` ÈÎÎñÕıÔÚÖ´ĞĞ
-`FINISHED` ÈÎÎñÒÑ¾­Ö´ĞĞÍê±Ï
+#### è¿”å›å€¼
+`READY` ä»»åŠ¡å·²ç»å‡†å¤‡å¥½ï¼Œç­‰å¾…çº¿ç¨‹æ± è°ƒåº¦æ‰§è¡Œ\
+`RUNNING` ä»»åŠ¡æ­£åœ¨æ‰§è¡Œ\
+`FINISHED` ä»»åŠ¡å·²ç»æ‰§è¡Œå®Œæ¯•
 
 ## `ThreadPool::TaskBase`
-ÈÎÎñ»ùÀà¡£
+ä»»åŠ¡åŸºç±»ã€‚
 
 ### `GetTaskStatus`
-»ñÈ¡ÈÎÎñ×´Ì¬¡£
+è·å–ä»»åŠ¡çŠ¶æ€ã€‚
 ```C++
 TaskStatus GetTaskStatus() const;
 ```
-#### ·µ»ØÖµ
-µ±Ç°ÈÎÎñµÄ×´Ì¬
-#### ±¸×¢
-·µ»ØÖµ²Î¿¼·µ»ØÖµ²Î¿¼ [`ThreadPool::TaskStatus`](#threadpooltaskstatus)¡£
+#### è¿”å›å€¼
+å½“å‰ä»»åŠ¡çš„çŠ¶æ€
+#### å¤‡æ³¨
+è¿”å›å€¼å‚è€ƒè¿”å›å€¼å‚è€ƒ [`ThreadPool::TaskStatus`](#threadpooltaskstatus)ã€‚
 
 ## `ThreadPool::Task`
-ÈÎÎñÀà£¬¼Ì³Ğ×Ô `ThreadPool::TaskBase`¡£
+ä»»åŠ¡ç±»ï¼Œç»§æ‰¿è‡ª `ThreadPool::TaskBase`ã€‚
 
 ### `GetTaskStatus`
-»ñÈ¡ÈÎÎñ×´Ì¬¡£
+è·å–ä»»åŠ¡çŠ¶æ€ã€‚
 ```C++
 TaskStatus GetTaskStatus() const override;
 ```
-#### ·µ»ØÖµ
-µ±Ç°ÈÎÎñµÄ×´Ì¬
-#### ±¸×¢
-·µ»ØÖµ²Î¿¼·µ»ØÖµ²Î¿¼ [`ThreadPool::TaskStatus`](#threadpooltaskstatus)¡£\
-¿ÉÄÜÓÉ `std::future<T>::valid` Å×³öÒì³£¡£
+#### è¿”å›å€¼
+å½“å‰ä»»åŠ¡çš„çŠ¶æ€
+#### å¤‡æ³¨
+è¿”å›å€¼å‚è€ƒè¿”å›å€¼å‚è€ƒ [`ThreadPool::TaskStatus`](#threadpooltaskstatus)ã€‚\
+å¯èƒ½ç”± `std::future<T>::valid` æŠ›å‡ºå¼‚å¸¸ã€‚
 
 ### `GetResult'
-»ñÈ¡ÈÎÎñÖ´ĞĞ½á¹û¡£
+è·å–ä»»åŠ¡æ‰§è¡Œç»“æœã€‚
 ```C++
 template<class RetType>
 RetType GetResult();
 
 void GetResult();
 ```
-#### ·µ»ØÖµ
-ÈÎÎñÖ´ĞĞ½á¹û¡£µ±ÈÎÎñÎŞ·µ»ØÖµÊ±£¬·µ»ØÖµÎª `void`
-#### ±¸×¢
-`void GetResult();` Îª `RetType GetResult();` µÄÌØ»¯°æ±¾£¬ÓÃÓÚÎŞ·µ»ØÖµµÄÈÎÎñ¡£\
-¿ÉÄÜÓÉ `std::future<T>::valid` Å×³öÒì³£¡£\
-ÔÚÈÎÎñÖ´ĞĞÍê±ÏÖ®Ç°µ÷ÓÃ´Ëº¯Êı»á½øÈë×èÈû£¬ÍÆ¼öÏÈµ÷ÓÃ `ThreadPool::TaskBase::GetTaskStatus` º¯Êı¼ì²éÈÎÎñ×´Ì¬£¬µ±ÈÎÎñ×´Ì¬Îª `ThreadPool::TaskStatus::FINISHED` Ê±ÔÙµ÷ÓÃ´Ëº¯Êı¡£
+#### è¿”å›å€¼
+ä»»åŠ¡æ‰§è¡Œç»“æœã€‚å½“ä»»åŠ¡æ— è¿”å›å€¼æ—¶ï¼Œè¿”å›å€¼ä¸º `void`
+#### å¤‡æ³¨
+`void GetResult();` ä¸º `RetType GetResult();` çš„ç‰¹åŒ–ç‰ˆæœ¬ï¼Œç”¨äºæ— è¿”å›å€¼çš„ä»»åŠ¡ã€‚\
+å¯èƒ½ç”± `std::future<T>::valid` æŠ›å‡ºå¼‚å¸¸ã€‚\
+åœ¨ä»»åŠ¡æ‰§è¡Œå®Œæ¯•ä¹‹å‰è°ƒç”¨æ­¤å‡½æ•°ä¼šè¿›å…¥é˜»å¡ï¼Œæ¨èå…ˆè°ƒç”¨ `ThreadPool::TaskBase::GetTaskStatus` å‡½æ•°æ£€æŸ¥ä»»åŠ¡çŠ¶æ€ï¼Œå½“ä»»åŠ¡çŠ¶æ€ä¸º `ThreadPool::TaskStatus::FINISHED` æ—¶å†è°ƒç”¨æ­¤å‡½æ•°ã€‚
