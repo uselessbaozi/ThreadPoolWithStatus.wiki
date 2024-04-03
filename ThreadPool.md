@@ -16,14 +16,19 @@ static Pool* GetPool() noexcept;
 ```C++
 template<class Func, class... Args>
 auto AddTask(Func&& func, Args&&... args) -> std::shared_ptr<Task<decltype(func(args...))>>;
+
+template<class Func, class Instance, class... Args>
+auto AddTask(Func&& func, Instance&& instance, Args&&... args) -> std::shared_ptr<Task<decltype((instance->*func)(args...))>>;
 ```
 #### 参数
 `func` 函数指针\
+`instance` 函数所属对象指针\
 `args` 函数执行所需参数
 #### 返回值
 用于监控任务完成状态的 `ThreadPool::Task` 的共享指针，类型与 `func` 的返回值一致
 #### 备注
-此共享指针在此方法中创建，并在子线程中进行更新。即使忽略该方法的返回值，该共享指针也将在子线程结束时被释放。
+在传递成员函数时，将使用第二个重载。\
+此共享指针在此方法中创建，并在子线程中对指针所指变量进行更新。即使忽略该方法的返回值，该共享指针也将在子线程结束时被释放。
 
 ### `WaitAll`
 等待所有任务完成。
